@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موچی‌لند | فروشگاه تخصصی موچی ژاپنی</title>
+<meta name="description" content="موچی‌لند - تازه‌ترین و خوشمزه‌ترین موچی‌های ژاپنی در ایران | ارسال روزانه">
+<link rel="stylesheet" href="style.css">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+</head>
+<body>
+<div class="top-bar">🍡 ارسال رایگان برای سفارش‌های بالای ۵۰۰ هزار تومان | کد تخفیف: MOCHI10</div>
+<header class="navbar" id="navbar">
+<div class="container nav-inner">
+<div class="logo"><span class="logo-icon">🍡</span><div><b>موچی‌لند</b><small>MOCHI LAND</small></div></div>
+<nav class="links">
+<a href="#home">خانه</a>
+<a href="#menu">منو</a>
+<a href="#box">باکس سفارشی</a>
+<a href="#why">چرا ما</a>
+<a href="#faq">سوالات</a>
+<a href="#contact">تماس</a>
+</nav>
+<div class="nav-actions">
+<button class="cart-btn" onclick="toggleCart(true)">🛒 سبد خرید <span id="cartCount">۰</span></button>
+<button class="menu-toggle" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+</div>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div class="hero-text">
+<div class="badge">✨ اصیل ژاپنی • دست‌ساز روزانه در تهران</div>
+<h1>نرم‌ترین <span>موچی</span>ای که<br>تا حالا خوردی!</h1>
+<p>بیش از ۱۸ طعم دست‌ساز با آرد برنج مرغوب ژاپنی، مغزی کرمی و میوه تازه. همین امروز باکس خودت را بچین و درب منزل تحویل بگیر.</p>
+<div class="hero-btns">
+<a href="#menu" class="btn primary">مشاهده منو 🍓</a>
+<a href="#box" class="btn ghost">ساخت باکس سفارشی</a>
+</div>
+<div class="hero-stats">
+<div><b>۴.۹/۵</b><small>رضایت مشتری</small></div>
+<div><b>+۱۲هزار</b><small>سفارش موفق</small></div>
+<div><b>۱۸ طعم</b><small>تازه روزانه</small></div>
+</div>
+</div>
+<div class="hero-visual">
+<div class="mochi-stage">
+<div class="mochi m1">🍓</div>
+<div class="mochi m2">🍵</div>
+<div class="mochi m3">🍫</div>
+<div class="mochi m4">🥭</div>
+<div class="hero-card float1">🚚 ارسال ۲ ساعته در تهران</div>
+<div class="hero-card float2">⭐ ۲۳۰۰+ نظر پنج‌ستاره</div>
+</div>
+</div>
+</div>
+<div class="wave"></div>
+</section>
+
+<div class="marquee"><div class="marquee-inner">🍡 موچی توت‌فرنگی ✦ موچی ماچا ✦ موچی انبه ✦ موچی شکلات بلژیکی ✦ موچی پسته زعفرانی ✦ موچی لوتوس ✦ موچی نوتلا ✦&nbsp;</div></div>
+
+<section class="section" id="menu">
+<div class="container">
+<div class="sec-head">
+<div><h2>منوی موچی‌لند</h2><p>همه موچی‌ها روزانه و تازه درست می‌شوند. موجودی محدود است!</p></div>
+<input id="search" placeholder="🔍 جست‌وجو... مثلا ماچا" oninput="renderProducts()">
+</div>
+<div class="filters" id="filters">
+<button class="active" onclick="setFilter('all',this)">همه</button>
+<button onclick="setFilter('fruity',this)">میوه‌ای</button>
+<button onclick="setFilter('choco',this)">شکلاتی</button>
+<button onclick="setFilter('japan',this)">ژاپنی اصیل</button>
+<button onclick="setFilter('special',this)">ویژه</button>
+</div>
+<div class="grid" id="productsGrid"></div>
+</div>
+</section>
+
+<section class="section box-section" id="box">
+<div class="container box-grid">
+<div>
+<h2>🎁 باکس ۶تایی خودت را بساز</h2>
+<p>۶ طعم دلخواهت را انتخاب کن، ۱۰٪ ارزان‌تر از خرید تکی بخر و در جعبه کادویی شیک تحویل بگیر.</p>
+<div id="boxPicker" class="box-picker"></div>
+<div class="box-status">
+<div class="progress"><div id="boxProgress"></div></div>
+<p id="boxText">۰ از ۶ انتخاب شده</p>
+<button class="btn primary" onclick="addBoxToCart()">افزودن باکس به سبد 🛒</button>
+</div>
+</div>
+<div class="box-preview">
+<div class="gift-box">🎁<h3>باکس موچی‌لند</h3><p id="boxPrice">قیمت: ۰ تومان</p><div id="boxList" class="box-list"><span>هنوز چیزی انتخاب نکردی...</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="why">
+<div class="container">
+<div class="center"><h2>چرا موچی‌لند؟</h2><p>ما فقط موچی نمی‌فروشیم، تجربه ژاپن را می‌فروشیم.</p></div>
+<div class="features">
+<div class="feat">🧊<h3>تازه و روزانه</h3><p>خمیر برنج هر صبح آماده می‌شود. موچی مانده نداریم، هرگز.</p></div>
+<div class="feat">🇯🇵<h3>رسپی اصیل کیوتو</h3><p>با آموزش مستقیم سرآشپز ژاپنی و آرد موچیکوی وارداتی.</p></div>
+<div class="feat">🚚<h3>ارسال سرد زنجیره‌ای</h3><p>بسته‌بندی یخچالی مخصوص تا موچی نرم و خنک برسد.</p></div>
+<div class="feat">🌱<h3>بدون اسانس مصنوعی</h3><p>فقط میوه واقعی، شیر طبیعی و شکلات بلژیکی.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section reviews">
+<div class="container">
+<div class="center"><h2>حرف مشتری‌هامون</h2></div>
+<div class="rev-grid">
+<div class="rev"><div class="stars">★★★★★</div><p>«موچی پسته زعفرانیش محشره! بافتش دقیقاً مثل ژاپنه، نرم و کشسان.»</p><b>— سارا م. از تهران ⭐ خریدار باکس ۱۲تایی</b></div>
+<div class="rev"><div class="stars">★★★★★</div><p>«برای تولد سفارش دادم، بسته‌بندیش اون‌قدر شیک بود که کسی باور نمی‌کرد.»</p><b>— امیررضا ⭐ مشتری کافه</b></div>
+<div class="rev"><div class="stars">★★★★★</div><p>«ارسالشون super سریع بود. موچی انبه هنوز خنک بود وقتی رسید.»</p><b>— نگار ⭐ خرید آنلاین</b></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="faq">
+<div class="container narrow">
+<h2 class="center">سوالات پرتکرار</h2>
+<div class="acc"><button onclick="this.nextElementSibling.classList.toggle('open')">موچی را چطور نگه دارم؟<span>+</span></button><div class="acc-body">در یخچال تا ۳ روز و در فریزر تا ۲ هفته. قبل از خوردن ۱۰ دقیقه در دمای محیط بگذارید تا نرم شود.</div></div>
+<div class="acc"><button onclick="this.nextElementSibling.classList.toggle('open')">ارسال به شهرستان دارید؟<span>+</span></button><div class="acc-body">بله! با بسته‌بندی یخ خشک به سراسر ایران با تیپاکس و ماهکس ارسال می‌کنیم.</div></div>
+<div class="acc"><button onclick="this.nextElementSibling.classList.toggle('open')">برای مراسم و کافه عمده می‌فروشید؟<span>+</span></button><div class="acc-body">بله، برای سفارش بالای ۵۰ عدد با شماره ۰۹۱۲xxxxxxx در واتساپ پیام بدهید تا قیمت همکاری بگیری.</div></div>
+</div>
+</section>
+
+<footer id="contact">
+<div class="container foot-grid">
+<div><div class="logo"><span class="logo-icon">🍡</span><div><b>موچی‌لند</b><small>MOCHI LAND</small></div></div><p>اولین فروشگاه تخصصی موچی در ایران از ۱۴۰۱. شعبه سعادت‌آباد، سرو شرقی.</p><p>📞 ۰۲۱-xxxxxxx | 📱 اینستاگرام: @mochi.land</p></div>
+<div><h4>دسترسی سریع</h4><a href="#menu">منو</a><a href="#box">باکس سفارشی</a><a href="#faq">سوالات</a></div>
+<div><h4>سفارش سریع</h4><p>برای سفارش در واتساپ پیام بده:</p><a class="btn primary" href="https://wa.me/98912xxxxxxx" target="_blank">سفارش در واتساپ</a></div>
+</div>
+<div class="copy">© ۱۴۰۵ موچی‌لند — ساخته‌شده با 💗 در تهران</div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
+<aside class="drawer" id="drawer">
+<h3>🛒 سبد خرید تو <button onclick="toggleCart(false)">✕</button></h3>
+<div id="cartItems" class="cart-items"></div>
+<div class="cart-foot">
+<div class="row"><span>جمع:</span><b id="cartTotal">۰ تومان</b></div>
+<input id="custName" placeholder="نام و نام خانوادگی">
+<input id="custPhone" placeholder="شماره موبایل">
+<button class="btn primary full" onclick="checkout()">ثبت سفارش ✅</button>
+</div>
+</aside>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
